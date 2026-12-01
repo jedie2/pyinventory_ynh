@@ -23,7 +23,4 @@ else:
     # Just use the default project urls.py
     from inventory_project.urls import urlpatterns
 
-    urlpatterns = [
-        path('admin/sso-login/', SSOwatLoginRedirectView.as_view(), name='ssowat-login'),
-        *urlpatterns
-    ]
+    urlpatterns = [path('admin/sso-login/', SSOwatLoginRedirectView.as_view(), name='ssowat-login'), *urlpatterns]

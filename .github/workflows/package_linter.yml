@@ -12,6 +12,10 @@ on:
   schedule:
     - cron: '0 8 * * *'
 
+env:
+  PYTHONUNBUFFERED: '1'
+  PYTHONWARNINGS: 'always'
+
 jobs:
   test:
     runs-on: ubuntu-latest

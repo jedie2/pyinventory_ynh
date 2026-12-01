@@ -1,3 +1,5 @@
+
+
 name: tests
 permissions:
   contents: read
@@ -10,6 +12,12 @@ on:
   schedule:
     - cron: '0 8 * * *'
 
+env:
+  NO_AUTO_UV_UPGRADE: '1'
+  PYTHONUNBUFFERED: '1'
+  PYTHONWARNINGS: 'always'
+  UV_CACHE_DIR: '${{ github.workspace }}/.cache/uv'
+
 jobs:
   test:
     name: 'Python ${{ matrix.python-version }}'
@@ -17,9 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # We can install Python via uv on YunoHost, so test only with this version ;)
-        # But leave it open to add more versions in the future if needed.
-        python-version: ['3.14']
+        python-version: ['3.14', '3.13', '3.12']
     steps:
     - name: Checkout
       run: |
@@ -27,6 +33,12 @@ jobs:
         git clone https://github.com/$GITHUB_REPOSITORY.git .
         git fetch origin $GITHUB_SHA:temporary-ci-branch
         git checkout $GITHUB_SHA || (git fetch && git checkout $GITHUB_SHA)
+
+    - name: Cache uv
+      uses: actions/cache@main
+      with:
+        path: .cache/uv
+        key: ${{ runner.os }}-uv-${{ hashFiles('uv.lock', 'pyproject.toml', 'conf/pylock.toml') }}
 
     - name: 'Set up Python ${{ matrix.python-version }}'
       uses: actions/setup-python@main
@@ -50,14 +62,11 @@ jobs:
       run: |
         ./dev-cli.py --help
 
-    - name: 'Run pip-audit'
+    - name: 'Run uv audit'
       run: |
-        ./dev-cli.py pip-audit
+        ./dev-cli.py uv-audit
 
     - name: 'Run tests with Python v${{ matrix.python-version }}'
-      env:
-        PYTHONUNBUFFERED: 1
-        PYTHONWARNINGS: always
       run: |
         .venv/bin/coverage erase
         ./dev-cli.py coverage
@@ -68,4 +77,12 @@ jobs:
       with:
         fail_ci_if_error: false
         verbose: true
+
+    - name: 'Upload coverage.xml artifact'
+      if: always()
+      uses: actions/upload-artifact@main
+      with:
+        name: coverage-python-${{ matrix.python-version }}
+        path: coverage.xml
+        retention-days: 7
 

@@ -209,7 +209,7 @@ class DjangoYnhTestCase(HtmlAssertionMixin, TestCase):
                 'WARNING:django_yunohost_integration.sso_auth.auth_backend:Configure user test',
                 'WARNING:django_yunohost_integration.sso_auth.auth_backend:Remote user login: test',
                 (
-                    "ERROR:django_yunohost_integration.yunohost.ynh_jwt:"
+                    'ERROR:django_yunohost_integration.yunohost.ynh_jwt:'
                     "Mismatch: jwt_username='foobar' is not user.username='test'"  # <<< wrong user name
                 ),
             ],
@@ -254,7 +254,7 @@ class DjangoYnhTestCase(HtmlAssertionMixin, TestCase):
                 'WARNING:django_yunohost_integration.sso_auth.auth_backend:Remote user login: test',
                 "INFO:django_yunohost_integration.yunohost.ynh_jwt:JWT username 'test' is valid",
                 (
-                    "ERROR:django_yunohost_integration.sso_auth.auth_middleware:"
+                    'ERROR:django_yunohost_integration.sso_auth.auth_middleware:'
                     "'HTTP_AUTHORIZATION' mismatch: username='foobar' is not test"  # <<< wrong user name
                 ),
             ],

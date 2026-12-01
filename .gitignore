@@ -8,9 +8,12 @@ __pycache__
 *.orig
 
 !.github
+!.gitlab-ci.yml
+!.forgejo
 !.run
 !.editorconfig
 !.gitignore
+!.vibe
 !.gitkeep
 !/doc/screenshots/.gitkeep
 

@@ -3,7 +3,7 @@ import logging
 from cli_base.cli_tools.dev_tools import run_unittest_cli
 from cli_base.cli_tools.subprocess_utils import ToolsExecutor
 from cli_base.cli_tools.verbosity import setup_logging
-from cli_base.run_pip_audit import run_pip_audit
+from cli_base.run_uv_audit import run_uv_audit
 from cli_base.tyro_commands import TyroVerbosityArgType
 from django_yunohost_integration.path_utils import get_project_root
 from manageprojects.utilities.publish import publish_package
@@ -26,41 +26,42 @@ def install():
 
 
 @app.command
-def pip_audit(verbosity: TyroVerbosityArgType):
+def uv_audit(verbosity: TyroVerbosityArgType):
     """
-    Run pip-audit check against current requirements files
+    Run "uv audit" check against the locked requirements
     """
     setup_logging(verbosity=verbosity)
-    run_pip_audit(base_path=get_project_root(), verbosity=verbosity)
+    run_uv_audit(base_path=get_project_root(), verbosity=verbosity)
 
 
 @app.command
 def update(verbosity: TyroVerbosityArgType):
     """
-    Update "conf/pylock.toml" dependencies file used in YunoHost installation.
+    Update "requirements*.txt" dependencies files
     """
     setup_logging(verbosity=verbosity)
 
     tools_executor = ToolsExecutor(cwd=get_project_root())
+    tools_executor.verbose_check_call('pip', 'install', '-U', 'pip')
+    tools_executor.verbose_check_call('pip', 'install', '-U', 'uv')
     tools_executor.verbose_check_call('uv', 'lock', '--upgrade')
-    tools_executor.verbose_check_call('uv', 'audit')
+
+    run_uv_audit(base_path=get_project_root(), verbosity=verbosity)
 
     # Install new dependencies in current .venv:
     tools_executor.verbose_check_call('uv', 'sync')
 
-    # Update conf/pylock.toml
+    # Update conf/requirements.txt
     tools_executor.verbose_check_call(
         'uv',
         'export',
-        '--format',
-        'pylock.toml',  # https://peps.python.org/pep-0751/
         '--no-header',
         '--frozen',
         '--no-editable',
         '--no-emit-project',
         '--no-dev',
-        '--output-file',
-        'conf/pylock.toml',
+        '-o',
+        'conf/requirements.txt',
     )
 
 

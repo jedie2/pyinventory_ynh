@@ -32,7 +32,7 @@ The output will looks like:
 
 [comment]: <> (✂✂✂ auto generated help start ✂✂✂)
 ```
-usage: ./dev-cli.py [-h] {coverage,install,lint,local-test,mypy,nox,pip-audit,publish,test,update,update-test-snapshot-files,version}
+usage: ./dev-cli.py [-h] {coverage,install,lint,local-test,mypy,nox,publish,test,update,update-test-snapshot-files,uv-audit,version}
 
 
 
@@ -50,15 +50,14 @@ usage: ./dev-cli.py [-h] {coverage,install,lint,local-test,mypy,nox,pip-audit,pu
 │              server against it.                                                        │
 │   • mypy     Run Mypy (configured in pyproject.toml)                                   │
 │   • nox      Run nox                                                                   │
-│   • pip-audit                                                                          │
-│              Run pip-audit check against current requirements files                    │
 │   • publish  Build and upload this project to PyPi                                     │
 │   • test     Run unittests                                                             │
-│   • update   Update "conf/pylock.toml" dependencies file used in YunoHost              │
-│              installation.                                                             │
+│   • update   Update "requirements*.txt" dependencies files                             │
 │   • update-test-snapshot-files                                                         │
 │              Update all test snapshot files (by remove and recreate all snapshot       │
 │              files)                                                                    │
+│   • uv-audit                                                                           │
+│              Run "uv audit" check against the locked requirements                      │
 │   • version  Print version and exit                                                    │
 ╰────────────────────────────────────────────────────────────────────────────────────────╯
 ```
